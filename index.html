@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painting Across Time</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero-panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Brushstrokes through centuries</p>
+          <h1>Painting Across Time</h1>
+          <p>Discover the magic of art from cave murals to neon futures with dynamic 3D layers and scroll-animated stories.</p>
+          <a class="hero-cta" href="#timeline">Explore the journey</a>
+        </div>
+        <div class="hero-scene" aria-hidden="true">
+          <div class="canvas-frame">
+            <div class="paint-splash paint-splash-1"></div>
+            <div class="paint-splash paint-splash-2"></div>
+            <div class="paint-splash paint-splash-3"></div>
+            <div class="brush" ></div>
+            <div class="floating-card floating-card-1">Renaissance</div>
+            <div class="floating-card floating-card-2">Impressionism</div>
+            <div class="floating-card floating-card-3">Digital</div>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="scroll-hint">
+          <span>Scroll to paint the timeline</span>
+        </section>
+
+        <section id="timeline" class="timeline-section">
+          <div class="section-intro">
+            <p class="eyebrow">A colorful evolution</p>
+            <h2>The timeline of painting</h2>
+            <p>From ancient cave art to immersive digital canvases, every era adds a new palette of possibility.</p>
+          </div>
+          <div class="timeline-grid">
+            <article class="timeline-card reveal-card">
+              <span class="timeline-dot"></span>
+              <div>
+                <h3>Stone Age Murals</h3>
+                <p>Hidden in caves, early artists captured the spirit of life with charcoal, ochre, and bold geometric forms.</p>
+              </div>
+            </article>
+            <article class="timeline-card reveal-card">
+              <span class="timeline-dot"></span>
+              <div>
+                <h3>Renaissance Revival</h3>
+                <p>Mastery of light, perspective, and myth transformed painting into a tool for storytelling and wonder.</p>
+              </div>
+            </article>
+            <article class="timeline-card reveal-card">
+              <span class="timeline-dot"></span>
+              <div>
+                <h3>Modern Breakthrough</h3>
+                <p>Bold colors, abstract shapes, and emotional texture challenged tradition and sparked new movements.</p>
+              </div>
+            </article>
+            <article class="timeline-card reveal-card">
+              <span class="timeline-dot"></span>
+              <div>
+                <h3>Digital Dreaming</h3>
+                <p>Today, artists paint with light, code, and immersive worlds, extending the canvas beyond the screen.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="feature-section">
+          <div class="feature-glow"></div>
+          <div class="feature-copy">
+            <p class="eyebrow">Feel the movement</p>
+            <h2>Animated details, playful motion</h2>
+            <p>As you scroll, painted elements tilt, shimmer, and float. The site is designed to feel like an art installation in motion.</p>
+          </div>
+          <div class="feature-card reveal-card">
+            <div class="feature-icon">??</div>
+            <h3>3D depth and drift</h3>
+            <p>Layered cards and subtle shadows create a floating gallery effect.</p>
+          </div>
+        </section>
+
+        <section class="gallery-section">
+          <div class="gallery-intro reveal-card">
+            <p class="eyebrow">A gallery in motion</p>
+            <h2>Paintings that move with you</h2>
+            <p>The scenes shift in 3D as you scroll, reflecting the fluid energy of every period.</p>
+          </div>
+          <div class="gallery-row">
+            <div class="mini-panel reveal-card">
+              <h3>Cave Echo</h3>
+              <p>Crimson ochre, animal forms, and the first visual stories.</p>
+            </div>
+            <div class="mini-panel reveal-card">
+              <h3>Golden Light</h3>
+              <p>Soft chiaroscuro and grand compositions shaped human emotion.</p>
+            </div>
+            <div class="mini-panel reveal-card">
+              <h3>Neon Future</h3>
+              <p>Digital brushstrokes, glowing gradients, and boundless imagination.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const revealCards = document.querySelectorAll('.reveal-card');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.2 });
+      revealCards.forEach(card => observer.observe(card));
+
+      window.addEventListener('scroll', () => {
+        const heroScene = document.querySelector('.hero-scene');
+        const rotation = Math.min(window.scrollY / 15, 18);
+        heroScene.style.transform = `rotateX(${rotation}deg) translateZ(-20px)`;
+      });
+    </script>
+  </body>
+</html>
+
